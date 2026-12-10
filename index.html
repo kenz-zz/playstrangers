@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>PlayStrangers — play mini-games with a random stranger</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <a href="#" class="brand" id="homeLink">
+        <span class="dot" id="connDot"></span>
+        <span>playstrangers</span>
+      </a>
+      <div class="meta">
+        <span id="onlineStat">0 online</span>
+        <span class="sep">/</span>
+        <button class="text-btn" id="modeBadge" title="Switch connection mode">solo + p2p</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: LANDING (TwoStrangers minimal aesthetic) -->
+    <main class="view active" id="landingView">
+      <div class="hero">
+        <h1>Play with someone new.</h1>
+        <p class="sub">
+          One tap and you are paired with a random stranger for quick 1v1 mini-games and anonymous chat.
+          No names, no sign-up, no history.
+        </p>
+
+        <div class="controls-row">
+          <label class="field">
+            <span>Game pool</span>
+            <select id="gameFilter">
+              <option value="all">Shuffle all (12 games)</option>
+              <option value="tictactoe">Infinite Tic-Tac-Toe</option>
+              <option value="connect4">Connect 4</option>
+              <option value="rps">Rock Paper Scissors (Bo5)</option>
+              <option value="reaction">Cowboy Reaction Duel</option>
+              <option value="tapwar">Tap War (10s)</option>
+              <option value="wordchain">Word Chain</option>
+              <option value="quickdraw">Quick Draw &amp; Guess</option>
+              <option value="memory">Memory Match 4x4</option>
+              <option value="dots">Dots &amp; Boxes (3x3)</option>
+              <option value="sync">Sync Meter (5 Qs)</option>
+              <option value="trivia">Speed Trivia</option>
+              <option value="hangman">Hangman Duel</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Language</span>
+            <select id="langFilter">
+              <option value="any">Global (EN / ID)</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn primary" id="startBtn">Start Playing</button>
+          <button class="btn ghost" id="practiceBtn">Warm-up vs Bot</button>
+        </div>
+
+        <details class="catalog">
+          <summary>Browse 12 included mini-games</summary>
+          <ul class="game-list" id="catalogList"></ul>
+        </details>
+      </div>
+
+      <footer class="foot">
+        <span>Esc to skip &middot; Enter to send &middot; Peer-to-peer or Cloudflare Worker relay</span>
+      </footer>
+    </main>
+
+    <!-- VIEW 2: SEARCHING -->
+    <main class="view" id="searchView">
+      <div class="center-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="status-title" id="searchTitle">Looking for a stranger...</p>
+        <p class="status-sub" id="searchSub">Matching in global queue. Press Esc to cancel.</p>
+        <div class="cta-row">
+          <button class="btn ghost" id="cancelSearchBtn">Cancel</button>
+          <button class="btn secondary" id="fallbackBotBtn" hidden>Play with Stranger Bot now</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 3: ROOM (GAME STAGE + CHAT SPLIT) -->
+    <main class="view" id="roomView">
+      <div class="room-bar">
+        <div class="room-left">
+          <span class="pill" id="peerLabel">Stranger</span>
+          <span class="score-pill" id="scorePill">You 0 — 0 Stranger</span>
+        </div>
+        <div class="room-actions">
+          <select id="switchGameSelect" class="mini-select" title="Switch game"></select>
+          <button class="btn small danger" id="skipBtn" title="Esc">Skip</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <!-- GAME STAGE -->
+        <section class="stage-panel" aria-label="Game board">
+          <div class="stage-head">
+            <div>
+              <h2 id="gameTitle">Infinite Tic-Tac-Toe</h2>
+              <p id="gameHint">Max 3 marks per player. Your 4th mark removes your oldest one.</p>
+            </div>
+            <span class="turn-tag" id="turnTag">Your turn</span>
+          </div>
+
+          <div class="stage-body" id="stageBody"></div>
+        </section>
+
+        <!-- CHAT & REACTIONS -->
+        <section class="chat-panel" aria-label="Chat">
+          <div class="messages" id="chatMessages"></div>
+
+          <div class="emotes" id="emoteBar">
+            <button type="button" data-emote="gg">gg</button>
+            <button type="button" data-emote="nice">nice</button>
+            <button type="button" data-emote="rematch?">rematch?</button>
+            <button type="button" data-emote="haha">haha</button>
+            <button type="button" data-emote="wait">wait</button>
+          </div>
+
+          <form class="chat-form" id="chatForm" autocomplete="off">
+            <input
+              type="text"
+              id="chatInput"
+              maxlength="240"
+              placeholder="Say something to stranger..."
+            />
+            <button type="submit" class="btn primary small">Send</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Optional: set window.PLAYSTRANGERS_WS = "wss://your-worker.workers.dev/ws" in config.js -->
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
